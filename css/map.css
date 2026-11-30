@@ -1,0 +1,119 @@
+/* OpenLayers 지도 공통 스타일 (기본도·출처 표기·HTML 마커·팝업) */
+.ol-viewport {
+    font-family: var(--font-sans);
+}
+
+/* 흑백 OSM 기본도 (마커·경로 레이어 제외 기본도 캔버스만 적용) */
+#map-s2 .map-basemap,
+#map-s3 .map-basemap,
+#map-s4 .map-basemap,
+#map-s5 .map-basemap,
+.route-map-canvas .map-basemap {
+    filter: grayscale(100%) brightness(0.95);
+    transition: filter var(--dur-base) ease;
+}
+
+/* OSM 출처 표기 (OSM 이용 약관상 표기 필수) */
+.ol-attribution {
+    right: 0;
+    bottom: 0;
+    max-width: 100%;
+    padding: 0;
+    border-radius: var(--radius-xs) 0 0 0;
+    background: rgba(var(--ink-rgb), 0.7);
+}
+
+.ol-attribution ul {
+    margin: 0;
+    padding: 2px var(--space-2);
+    color: var(--text-secondary);
+    font-size: var(--fs-2xs);
+    text-shadow: none;
+}
+
+.ol-attribution ul li {
+    display: inline;
+}
+
+.ol-attribution a {
+    color: var(--cream);
+}
+
+.ol-attribution button {
+    display: none;
+}
+
+/* HTML 마커 (크기·기준점: mapUtils createMarker 인라인 지정) */
+.map-marker {
+    cursor: pointer;
+}
+
+/* 팝업 다크 테마 (sc1~sc5 공통) */
+.map-popup-layer {
+    z-index: 10;
+}
+
+.map-popup {
+    position: relative;
+    width: max-content;
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-md);
+    background: var(--surface-glass-strong);
+    backdrop-filter: blur(var(--blur-glass));
+    -webkit-backdrop-filter: blur(var(--blur-glass));
+    color: var(--text-primary);
+    box-shadow: var(--shadow-lg);
+}
+
+.map-popup-content {
+    max-height: 60vh;
+    overflow-y: auto;
+}
+
+/* sc1·sc4 내용 여백·최대 너비 (기존 Leaflet 팝업 기본값 300px·maxWidth 450px 유지) */
+.sc1-map-popup .map-popup-content,
+.sc4-map-popup .map-popup-content {
+    margin: 13px 24px 13px 20px;
+}
+
+.sc1-map-popup .map-popup-content {
+    max-width: 300px;
+    overflow: visible;
+}
+
+.sc4-map-popup .map-popup-content {
+    max-width: 450px;
+}
+
+.map-popup-tip {
+    position: absolute;
+    bottom: -7px;
+    left: 50%;
+    width: 14px;
+    height: 14px;
+    border-right: 1px solid var(--border-default);
+    border-bottom: 1px solid var(--border-default);
+    background: var(--surface-glass-strong);
+    transform: translateX(-50%) rotate(45deg);
+}
+
+.map-popup-close {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    z-index: 1;
+    width: 28px;
+    height: 28px;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--text-secondary);
+    font: 400 20px/28px var(--font-sans);
+    cursor: pointer;
+    transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease;
+}
+
+.map-popup-close:hover {
+    background: var(--surface-hover);
+    color: var(--white);
+}
