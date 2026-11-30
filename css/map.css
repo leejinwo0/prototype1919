@@ -1,8 +1,4 @@
 /* OpenLayers 지도 공통 스타일 (기본도·출처 표기·HTML 마커·팝업) */
-.ol-viewport {
-    font-family: var(--font-sans);
-}
-
 /* 흑백 OSM 기본도 (마커·경로 레이어 제외 기본도 캔버스만 적용) */
 #map-s2 .map-basemap,
 #map-s3 .map-basemap,
@@ -13,34 +9,33 @@
     transition: filter var(--dur-base) ease;
 }
 
-/* OSM 출처 표기 (OSM 이용 약관상 표기 필수) */
-.ol-attribution {
-    right: 0;
-    bottom: 0;
+/* OSM 출처 표기 (OSM 이용 약관상 표기 필수, ol.css 기본 흰 배경 변수 덮어쓰기, 지도 가장자리 그림자 위 표시) */
+.ol-viewport {
+    font-family: var(--font-sans);
+    --ol-partial-background-color: rgba(var(--black-rgb), 0.75);
+    --ol-foreground-color: var(--cream);
+    --ol-subtle-foreground-color: var(--cream);
+    --ol-background-color: var(--black);
+}
+
+.ol-viewport .ol-overlaycontainer-stopevent {
+    z-index: 3;
+}
+
+.ol-attribution.ol-uncollapsible {
     max-width: 100%;
-    padding: 0;
     border-radius: var(--radius-xs) 0 0 0;
-    background: rgba(var(--ink-rgb), 0.7);
 }
 
 .ol-attribution ul {
-    margin: 0;
     padding: 2px var(--space-2);
-    color: var(--text-secondary);
     font-size: var(--fs-2xs);
     text-shadow: none;
 }
 
-.ol-attribution ul li {
-    display: inline;
-}
-
 .ol-attribution a {
-    color: var(--cream);
-}
-
-.ol-attribution button {
-    display: none;
+    text-decoration: underline;
+    text-underline-offset: 2px;
 }
 
 /* HTML 마커 (크기·기준점: mapUtils createMarker 인라인 지정) */
